@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{text-align:center;font-family:sans-serif;background:#1a1a2e;color:white;padding:20px}
+.box{background:white;color:black;max-width:400px;margin:auto;padding:20px;border-radius:20px}
+#pic{font-size:70px}
+button{display:block;width:100%;padding:15px;margin:10px 0;font-size:16px;border:0;border-radius:12px;background:#e94560;color:white}
+</style>
+</head>
+<body>
+<div class="box">
+<p id="level"></p><div id="pic"></div><h3 id="q"></h3>
+<div id="options"></div><h3 id="result"></h3>
+</div>
+<script>
+let level=0;
+let levels=[
+{q:"৭টা মোম জ্বলতেছে, ২টা নিভাইলা, শেষে কয়টা রইলো?",pic:"🕯️",options:["৫টা","২টা, বাকি গইলা শেষ","৭টা"],answer:1},
+{q:"একটা সংখ্যা, তারে ৩ দিয়া গুণ কইরা ৬ যোগ করলে ৩০, সংখ্যা কত?",pic:"🧮",options:["৮","১০","৬"],answer:0},
+{q:"বিড়ালের ৩টা বাচ্চা: জানুয়ারি, ফেব্রুয়ারি, তৃতীয়টার নাম কি?",pic:"🐱",options:["মার্চ","কি (What)","জুন"],answer:1},
+{q:"কোনটা ভারী, ১০০ কেজি পাথর না ১০০ কেজি পালক, পানিতে ফেললে?",pic:"🪶",options:["পাথর ডুবব, পালক ভাসব","সমান","পালক"],answer:0},
+{q:"২টা কয়েনে ৩০ টাকা, একটা ১০ টাকার না। কয়েন দুইটা কত?",pic:"🪙",options:["২০ আর ১০","১৫ আর ১৫","২৫ আর ৫"],answer:0},
+{q:"এক লোকের ৪ মেয়ে, প্রতি মেয়ের ১ ভাই। লোকের ছেলে কয়টা?",pic:"👨‍👧",options:["৪টা","১টা","০টা"],answer:1},
+{q:"কি উঠে কিন্তু নামে না?",pic:"🎈",options:["বয়স","বেলুন","সূর্য"],answer:0},
+{q:"১২টা ডিম, ৩টা ভাঙলো, ৩টা রান্না, ৩টা খাইলা। কয়টা রইলো?",pic:"🥚",options:["৩টা","৯টা","১২টাই, একই ৩টা"],answer:2},
+{q:"কোন শব্দে ৫টা অক্ষর, ২টা বাদ দিলে ১টা থাকে?",pic:"📝",options:["Stone, st বাদে one","Apple","Book"],answer:0},
+{q:"একটা বাসে ১০ জন, ৩ নামলো, ৫ উঠলো, ড্রাইভারসহ কয়জন?",pic:"🚌",options:["১২","১৩","১১"],answer:1},
+{q:"৩, ৬, ১১, ১৮, ২৭, এরপর?",pic:"🔢",options:["৩৬","৩৮","৪০"],answer:1},
+{q:"কি তোমার সামনে আছে কিন্তু দেখতে পারো না?",pic:"👃",options:["নাক","ভবিষ্যৎ","চোখ"],answer:1},
+{q:"একজন ১০০ টাকার নোট দিয়া ৭০ টাকার জিনিস কিনলো, ফেরত কত?",pic:"💸",options:["৩০","পাইব না","৭০"],answer:0},
+{q:"কোন প্রাণী সকালে ৪ পা, দুপুরে ২ পা, সন্ধ্যায় ৩ পা?",pic:"🦁",options:["মানুষ","কুকুর","বাঘ"],answer:0},
+{q:"৫টা আপেল টেবিলে, ২টা নিলা, টেবিলে কয়টা?",pic:"🍎",options:["৩টা","২টা","৫টা"],answer:0},
+{q:"একটা ঘড়ি ৩টায় ৩ বার বাজতে ৬ সেকেন্ড, ৬টায় কত সেকেন্ড?",pic:"🕐",options:["১২","১৫","১৮"],answer:1},
+{q:"কি কথা কয় কিন্তু মুখ নাই, শোনে কিন্তু কান নাই?",pic:"📞",options:["ফোন","প্রতিধ্বনি","রেডিও"],answer:1},
+{q:"তুমি দৌড়ে ২য় জনরে পার হইলা, এখন তুমি কত নম্বর?",pic:"🏃",options:["১ম","২য়","৩য়"],answer:1},
+{q:"শেষ জনরে পার হইলে কত নম্বর?",pic:"🏃",options:["শেষ","তার আগের","হইব না, শেষের পিছে কেউ নাই"],answer:2},
+{q:"১০ তলা থেইকা বল ফেললে কোন দিকে যাইব?",pic:"⚽",options:["নিচে","উপরে","থামব"],answer:0},
+{q:"কোন সংখ্যা বর্গ করলে নিজেই হয়, ০ আর ১ ছাড়া?",pic:"➗",options:["নাই","২","১০"],answer:0},
+{q:"মায়ের ৫ ছেলে: রাম, শ্যাম, যদু, মধু, ৫ম কে?",pic:"👩",options:["তুমি","রহিম","করিম"],answer:0},
+{q:"একটা গাছে ১০ পাখি, গুলি কইরা ১টা মারলা, কয়টা রইলো?",pic:"🐦",options:["৯টা","০টা, বাকি উইড়া গেছে","১টা মরা"],answer:1},
+{q:"কি কিনলে কালো, ব্যবহারে লাল, ফেললে ধূসর?",pic:"🔥",options:["কয়লা","কাপড়","মোবাইল"],answer:0},
+{q:"২ জন বাবা-ছেলে দাবা খেললো, ২ জনই জিতলো কেমনে?",pic:"♟️",options:["অন্য জনের সাথে খেলছে","চুরি","ড্র"],answer:0},
+{q:"কোন জিনিসের চোখ আছে কিন্তু দেখে না?",pic:"🪡",options:["সুঁই","আলু","দুইটাই"],answer:2},
+{q:"১ কেজি তুলা পানিতে ভিজাইলে ওজন?",pic:"💧",options:["বাড়ব","কমব","সমান"],answer:0},
+{q:"এক লোক আয়নায় নিজের পিছন দেখলো কেমনে?",pic:"🪞",options:["আরেকটা আয়না পিছনে","ঘুইরা","হইব না"],answer:0},
+{q:"কি ভাঙা যায় না, যতই মারো?",pic:"💔",options:["প্রতিজ্ঞা","পাথর","লোহা"],answer:0},
+{q:"শেষ: মোতা চাচা ড্যান্ডি খাইয়া রুমির পিছে, রুমি কার পিছে?",pic:"🎧",options:["চাচার পিছে না, পালাইতেছে","আমার পিছে","ড্যান্ডির পিছে"],answer:0}
+];
+function show(){
+ if(level>=levels.length){document.querySelector(".box").innerHTML="<h2>🏆 ৩০ level শেষ! তুমি বস!</h2><button onclick='location.reload()'>আবার খেলো</button>";return;}
+ let l=levels[level];
+ document.getElementById("level").innerText="Level "+(level+1)+"/"+levels.length;
+ document.getElementById("pic").innerText=l.pic;
+ document.getElementById("q").innerText=l.q;
+ document.getElementById("result").innerText="";
+ document.getElementById("options").innerHTML=l.options.map((op,i)=>`<button onclick="check(${i})">${op}</button>`).join("");
+}
+function check(i){
+ if(i==levels[level].answer){document.getElementById("result").innerText="✅ ঠিক!";level++;setTimeout(show,800);}
+ else{document.getElementById("result").innerText="❌ ভুল!";}
+}
+show();
+</script>
+</body>
+</html>
